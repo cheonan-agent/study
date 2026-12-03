@@ -6,3 +6,29 @@
 print( [i["bloggername"] for i in data_json["items"]] )
 ```
 
+## 4. 컴프리헨션 — 반복문 한 줄로 작성하기
+"리스트를 돌면서 조건에 맞는 것만 모아 새 리스트 만들기"는 너무 자주 하는 일이라 한 줄 문법이 있다.
+
+## 4-1. 같은 일을 두 방식으로
+
+### for 문 방식
+
+```python
+questions = []                      # ①  결과 담을 빈 리스트
+for m in conversation:              # ②  하나씩 꺼내기
+    if m["role"] == "user":         # ③  조건 검사
+        questions.append(m["content"])   # ④  뽑아서 담을 값
+```
+
+### 컴프리헨션 방식
+
+```python
+questions = [ m["content"]  for m in conversation  if m["role"] == "user" ]
+#               ④ 뽑을 값        ② 하나씩 꺼내기        ③ 조건
+questions = [
+    m["content"]
+    for m in conversation
+    if m["role"] == "user"
+]
+```
+
